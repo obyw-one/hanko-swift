@@ -1,8 +1,10 @@
 # .kagami/scopes.override.toml — hand-maintained scope source (kagami regenerates scopes.toml).
-# Registered 2026-08-20 with the W3.1–W3.3 implementation (crypto + verifier + parity tests).
 
 [[scopes]]
 name = "HankoCoreTests"
+test_target_name = "HankoCoreTests"
+type_patterns = ["HankoCoreTests"]
+test_file_patterns = ["**/HankoCoreTests/*.swift"]
 language = "swift"
 package_path = "."
 timeout = 300
@@ -10,6 +12,9 @@ description = "Wire types: Sigil / CapabilityToken / AttestationEnvelope / Revoc
 
 [[scopes]]
 name = "HankoCryptoTests"
+test_target_name = "HankoCryptoTests"
+type_patterns = ["CanonicalJSONTests", "Ed25519Tests"]
+test_file_patterns = ["**/HankoCryptoTests/*.swift"]
 language = "swift"
 package_path = "."
 timeout = 300
@@ -17,6 +22,9 @@ description = "W3.1: Ed25519 (CryptoKit) round-trip + Go seed parity; canonical 
 
 [[scopes]]
 name = "HankoBrokerTests"
+test_target_name = "HankoBrokerTests"
+type_patterns = ["NegativeFixtureTests", "ParityTests", "VerifierTests"]
+test_file_patterns = ["**/HankoBrokerTests/*.swift"]
 language = "swift"
 package_path = "."
 timeout = 300
